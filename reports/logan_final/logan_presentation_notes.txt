@@ -1,0 +1,21 @@
+LOGAN PRESENTATION NOTES — ABOUT THREE MINUTES
+
+Slide 1 — Model comparison (40 seconds)
+We evaluated the fixed candidate models on the same five inputs. The neural network had the lowest validation log loss, but its improvement over logistic regression was only 0.0026. The paired game-bootstrap interval crosses zero. That means we do not have clear evidence that the more complex model improves on the baseline. These are 2023 validation findings, not final test results.
+
+Slide 2 — Calibration (45 seconds)
+I generated historical out-of-fold predictions and fitted a sigmoid calibration mapping without using 2023 outcomes. The raw and calibrated curves almost overlap. Logistic log loss moved from 0.6226 to 0.6229, with an interval spanning zero. Historical recalibration did not fix the probability compression we see in 2023. The plotted Wilson intervals assume independent plays; the main comparisons use game-level bootstrap intervals.
+
+Slide 3 — Subgroups (45 seconds)
+The overall metrics hide differences by distance. On 11-plus-yard attempts, logistic regression predicted roughly 18 percent success, but only 7 percent converted. There are only 69 attempts in this subgroup. Short attempts show the opposite direction: predicted success was about 62 percent versus 66 percent observed. Lower log loss for the long group does not imply better calibration, because failures dominate there.
+
+Slide 4 — Feature importance (40 seconds)
+Yards to go dominates permutation importance across all four models. For logistic regression, shuffling distance raises log loss by 0.116. I also shuffled quarter and clock together because they contain overlapping information. These values show what the model relies on, not causal effects. The remaining team step is to freeze the final setup and evaluate 2024–2025 without further tuning.
+
+QUESTIONS TO PREPARE FOR
+Why not fit calibration on 2023? We would no longer have an independent 2023 evaluation of that calibration method.
+Why bootstrap games? Plays within a game are related; resampling individual plays would ignore that dependence.
+Why does a model have lower validation loss than training loss? Different seasons have different mixes of situations and predictability. This is not proof against overfitting.
+Is the network better? It has lower observed log loss, but the paired interval includes zero.
+Does distance importance mean changing distance causes the predicted effect? No. Permutation measures model reliance and can break relationships among inputs.
+Why no test results yet? The team feature/model decisions are still in development; evaluating now could influence those choices.
