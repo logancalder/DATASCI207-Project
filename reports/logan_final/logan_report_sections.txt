@@ -1,0 +1,34 @@
+Fourth Down Evaluation Report Sections
+
+Logan Calder. Development results on 2023 validation data; final test evaluation pending.
+
+Evaluation methods
+
+We evaluated four fixed model configurations on the same five pre-snap predictors: yards to go, field position, quarter, time remaining, and score differential. Random forest used the milestone settings, while histogram gradient boosting and the feedforward network used configurations selected in Ariel's historical search. We implemented the logistic reference with TensorFlow binary cross-entropy and automatic differentiation, optimized with SciPy L-BFGS. It used L2 strength equivalent to C=1 and an unpenalized intercept. These comparisons supplement the team's expanded-feature experiments rather than replace them.
+
+For each holdout season from 2019 through 2022, models trained on earlier seasons beginning in 2015. Preprocessing was fitted separately within each fold. The resulting 2,856 out-of-fold predictions per model trained a sigmoid calibration mapping of predicted log-odds. We also checked forward calibration on 2021 and 2022 using only earlier out-of-fold predictions. Models then trained on all 4,887 attempts from 2015–2022 and predicted the 823 validation attempts from 2023. Neither the calibrators nor the fitted models used 2023 labels for training.
+
+We compared raw and calibrated probabilities using log loss, Brier score, ROC-AUC, and calibration diagrams. Paired bootstrap intervals resampled whole games 2,000 times. Positive log-loss improvement means reference loss minus candidate loss. We evaluated distance, field-position, and score-situation subgroups, reporting counts and observed versus predicted rates. Permutation importance used 30 shuffles per feature, with quarter and clock also shuffled together. Importance error bars describe shuffle variability, not population confidence intervals.
+
+Calibration and model comparison
+
+The uncalibrated network produced the lowest validation log loss, 0.6200, compared with 0.6226 for logistic regression, 0.6267 for gradient boosting, and 0.6282 for random forest. The network's improvement over logistic regression was 0.0026, with a 95% game-bootstrap interval of [-0.0011, 0.0064]. This does not establish a clear advantage over the simpler model.
+
+Historical sigmoid calibration did not yield a clear improvement for any model: all paired intervals included zero. Logistic log loss changed from 0.6226 to 0.6229, an improvement of -0.0003 with interval [-0.0016, 0.0008]. Its historical calibration mapping had slope 0.983 and intercept -0.030. The diagnostic 2023 slope remained above one (1.485 raw; 1.510 calibrated). Thus, a mapping learned from earlier seasons did not correct the probability compression observed in 2023. Diagnostic slopes were used only for analysis, not to recalibrate on validation outcomes.
+
+Subgroup results and feature importance
+
+For attempts requiring 11 or more yards, the logistic reference predicted 17.9% success on average, but only 7.2% of 69 attempts converted. For attempts requiring at most two yards, it predicted 61.9%, compared with 65.8% observed across 444 attempts. These differences show why an overall score can hide errors in particular situations. Long-yardage attempts had lower log loss because most failed; that does not mean their probabilities were well calibrated. Small subgroup sizes limit conclusions.
+
+Yards to go had the largest individual permutation effect for every candidate. For logistic regression, shuffling it increased log loss by 0.1164 on average (shuffle standard deviation 0.0133). Other individual effects were much smaller. Jointly permuting quarter and clock preserved their pairing and increased logistic log loss by 0.0023. Importance values measure reliance within the fitted model and can be affected by correlations or unrealistic shuffled combinations; they do not identify causal effects.
+
+Discussion and conclusions
+
+These development experiments support retaining logistic regression as a strong reference while the team completes feature comparisons. More flexible models did not establish a clear advantage over it, and historical recalibration did not clearly improve validation probability quality. Random forest had training log loss 0.5980 versus validation log loss 0.6282, consistent with some optimism on the training data. A smaller validation loss than training loss for another model should not be interpreted as proof against overfitting, because the seasons differ.
+
+Interpretation is limited by attempted-play selection, the exclusion of penalties, correlated plays, and temporal changes. The model settings were previously selected using historical folds, and 2023 has been used repeatedly for development, so neither set of results is an untouched final assessment. The 2024–2025 test seasons remain unevaluated. Final conclusions about generalization require the team to freeze the feature set, model, calibration policy, and refit strategy before its held-out evaluation. Conversion probabilities alone do not determine whether punting, kicking, or going for it maximizes win probability.
+
+Logan contribution
+
+Logan Calder developed and maintained 02_logan_eda.ipynb and 05_logan_evaluation.ipynb. His work includes EDA, TensorFlow reference and calibration calculations, historical out-of-fold predictions, forward calibration checks, paired game-level comparisons, subgroup performance analysis, and permutation importance. He prepared evaluation figures, Methods and Results text, development conclusions, and presentation materials. Notebook cells are explicitly numbered beginning at 1.
+
