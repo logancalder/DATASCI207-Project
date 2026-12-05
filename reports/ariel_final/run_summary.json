@@ -1,0 +1,53 @@
+{
+  "development_plays": 5918,
+  "test_plays_held_out": 1515,
+  "test_games_held_out": 553,
+  "cv_folds": 5,
+  "nn_best_units": 16,
+  "nn_seeds": [
+    207,
+    208,
+    209
+  ],
+  "gbm_best_params": {
+    "Core": {
+      "learning_rate": 0.025823674267494164,
+      "max_iter": 439,
+      "max_leaf_nodes": 3,
+      "min_samples_leaf": 469,
+      "l2_regularization": 0.0036738844948659487
+    },
+    "Core + game history": {
+      "learning_rate": 0.008475423152066364,
+      "max_iter": 317,
+      "max_leaf_nodes": 3,
+      "min_samples_leaf": 288,
+      "l2_regularization": 0.012523005419911989
+    },
+    "Core + season-to-date": {
+      "learning_rate": 0.025823674267494164,
+      "max_iter": 439,
+      "max_leaf_nodes": 3,
+      "min_samples_leaf": 469,
+      "l2_regularization": 0.0036738844948659487
+    },
+    "Core + both": {
+      "learning_rate": 0.008475423152066364,
+      "max_iter": 317,
+      "max_leaf_nodes": 3,
+      "min_samples_leaf": 288,
+      "l2_regularization": 0.012523005419911989
+    },
+    "All features": {
+      "learning_rate": 0.008475423152066364,
+      "max_iter": 317,
+      "max_leaf_nodes": 3,
+      "min_samples_leaf": 288,
+      "l2_regularization": 0.012523005419911989
+    }
+  },
+  "best_model": [
+    "Logistic regression",
+    "Core + season-to-date"
+  ]
+}
