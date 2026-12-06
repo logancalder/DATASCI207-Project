@@ -1,7 +1,15 @@
 """Reproducible game-level test splitting and cross-validation."""
 
+import json
+from pathlib import Path
+
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold, train_test_split
+
+
+def project_test_game_ids() -> list[str]:
+    """Return the project's reserved final-test game IDs."""
+    return json.loads(Path(__file__).with_name("test_games_2016_2025.json").read_text())
 
 
 def _game_seasons(data):
@@ -19,13 +27,24 @@ def _game_seasons(data):
 
 def split_development_test(
     data: pd.DataFrame, *, test_size: float = 0.2, random_seed: int = 42,
+    test_game_ids: list[str] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (development, test), stratifying whole games by season.
 
     test_size is a fraction of games, so play counts are approximate. Preserve
-    input row order/index and return copies. No separate validation partition.
+    input row order/index and return copies. Explicit test_game_ids override
+    sampling. No separate validation partition.
     """
     games = _game_seasons(data)
+    if test_game_ids is not None:
+        if isinstance(test_game_ids, (str, bytes)) or not test_game_ids:
+            raise ValueError("Provide a nonempty list of final-test game IDs.")
+        if pd.Index(test_game_ids).hasnans:
+            raise ValueError("Final-test game IDs cannot be missing.")
+        is_test = data["game_id"].isin(test_game_ids)
+        if not is_test.any() or is_test.all():
+            raise ValueError("Reserved game IDs must produce nonempty development and test sets.")
+        return data.loc[~is_test].copy(), data.loc[is_test].copy()
     if isinstance(test_size, bool) or not 0 < test_size < 1:
         raise ValueError("test_size must be a fraction strictly between 0 and 1.")
     _, test_games = train_test_split(
