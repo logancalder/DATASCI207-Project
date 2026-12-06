@@ -1,3 +1,5 @@
+> **Historical results only.** This directory records the earlier chronological/2023 evaluation. The current notebook now writes shared game-grouped CV results to `../logan_shared_cv/`. Do not combine these old metrics, PDFs, slides, or figures with the current split.
+
 # Logan evaluation findings
 
 All findings are development results on 823 attempts from 2023. Test seasons 2024–2025 remain locked.

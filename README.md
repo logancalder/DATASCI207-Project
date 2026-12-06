@@ -255,3 +255,19 @@ Work in progress.
 Run all cells in order from the project root or `notebooks/` using the project environment. Cells have explicit numbering beginning at 1. The first run downloads 2015–2025 play-by-play data and caches it under the ignored `data/logan_eda/` folder. The cache metadata records the source download time; remove the cached parquet explicitly if a fresh source snapshot is desired.
 
 The notebook proposes training on 2015–2022, validating on 2023, and testing on 2024–2025, pending team agreement. Feature/target exploration uses only the proposed training partition. The exported `run_metadata.json` records the package versions used for the saved results. No model has been fitted in this notebook.
+
+## Logan's current evaluation
+
+`notebooks/05_logan_evaluation.ipynb` now uses `split_development_test` and
+`make_cv_folds` with the shared seed 42. Outputs are in `reports/logan_shared_cv/`.
+It verifies Ariel's OOF keys, targets, fold-specific base rates, and independently
+reproduces the core logistic reference. It reports both mean fold and pooled OOF
+metrics; nested calibration fits only within each outer training fold. Subgroup
+diagnostics cover the imported candidates; permutation and recalibration concern
+the core logistic reference only. No final test scores are computed.
+
+The earlier `reports/logan_final/` outputs and `02_logan_eda.ipynb` retain their
+historical chronological populations. They are not current shared-CV results.
+See `reports/logan_shared_cv/report_critical_updates.md` for short replacement
+passages for the report. Run all cells using the project environment. The raw
+play-by-play cache is optional; absent it, the notebook downloads full seasons.
