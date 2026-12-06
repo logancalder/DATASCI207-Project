@@ -1,0 +1,4 @@
+variant,vs_thin_nn_core,ci_low,ci_high
+Core + team-year embeddings,0.0002,-0.0004,0.0008
+Core + QB-year embedding,0.0,-0.0006,0.0007
+Core + team + QB embeddings,-0.0,-0.0007,0.0006
