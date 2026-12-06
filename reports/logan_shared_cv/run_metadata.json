@@ -1,14 +1,14 @@
 {
   "owner": "Logan Calder",
   "protocol": "shared game-grouped development/test and five-fold CV",
-  "source_commit": "05768252e8aa76618c0183e8f185434e1077386f",
-  "source_predictions": "reports\\ariel_final\\oof_predictions.csv",
-  "source_predictions_sha256": "0474c7bb01e138d74c6b1b01e4ec56cac03fb07a539c949470be057d04df1113",
-  "fold_manifest_sha256": "c5352c561e8f3d6795f54be47f58a01891f7a20c5d0b3c461aa3013bc114e2ce",
-  "development_plays": 5918,
+  "source_commit": "ce5965dc96a7c9b4f2025b5c61caf6344cf5c2af",
+  "source_predictions": "reports/ariel_final/oof_predictions.csv",
+  "source_predictions_sha256": "edcac5d62c16640663f0148ffd58656aabfaa0b94a6a8463e077ed2078fcb47b",
+  "fold_manifest_sha256": "128c44f83e6c51d47c12d4cef690e2298b9f952107405c8c2f3d32b87cae1a47",
+  "development_plays": 5533,
   "test_counts": {
-    "plays": 1515,
-    "games": 553
+    "plays": 1409,
+    "games": 508
   },
   "test_evaluated": false,
   "features_refitted": [
@@ -25,8 +25,8 @@
   "bootstrap_seed": 207,
   "bootstrap_samples": 2000,
   "permutation_repeats": 30,
-  "reference_max_abs_difference": 4.440892098500626e-16,
-  "python": "3.12.16",
+  "reference_max_abs_difference": 9.71445146547012e-17,
+  "python": "3.12.12",
   "sklearn": "1.9.1",
   "pandas": "3.0.6"
 }

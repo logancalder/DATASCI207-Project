@@ -1,7 +1,6 @@
 {
-  "downloaded_utc": "2026-10-12T02:04:44.317934+00:00",
+  "downloaded_utc": "2026-12-06T02:01:18.388710+00:00",
   "seasons": [
-    2015,
     2016,
     2017,
     2018,
@@ -14,24 +13,38 @@
     2025
   ],
   "source": "nflverse via nflreadpy",
-  "executed_utc": "2026-10-12T23:29:28.960893+00:00",
-  "python": "3.12.14",
+  "executed_utc": "2026-12-06T03:06:52.726524+00:00",
+  "python": "3.12.12",
   "packages": {
     "pandas": "3.0.6",
     "numpy": "2.5.4",
     "matplotlib": "3.11.2",
     "nflreadpy": "0.1.5",
-    "pyarrow": "26.0.0"
+    "pyarrow": "26.0.0",
+    "scikit-learn": "1.9.1"
   },
-  "split_status": "proposed; pending team agreement",
+  "split_status": "shared game-grouped development/test split; five-fold CV",
+  "eda_scope": "full development pool; reserved test excluded",
+  "random_seed": 42,
+  "development_examples": 5533,
+  "test_examples_reserved": 1409,
+  "cv_holdout_sizes": [
+    1108,
+    1106,
+    1106,
+    1106,
+    1107
+  ],
   "eda_seasons": [
-    2015,
     2016,
     2017,
     2018,
     2019,
     2020,
     2021,
-    2022
+    2022,
+    2023,
+    2024,
+    2025
   ]
 }

@@ -48,6 +48,11 @@ situation features, optional QB identity join, then season-performance features.
 
 ## Loading data
 
+The project uses `PROJECT_SEASONS` (2016–2025): 484,254 raw plays and 6,942
+eligible attempts. The reserved game assignment yields 5,533 development attempts
+and 1,409 final-test attempts. `nfl_project/test_games_2016_2025.json` defines the
+508 reserved test games used by every active notebook.
+
 From a notebook using the project environment:
 
 ```python
@@ -131,9 +136,8 @@ This returns a pandas DataFrame with the source columns, including
 `offense_players` and `defense_players` for on-field player embeddings. Join using
 participation's `nflverse_game_id` and `play_id` against play-by-play's `game_id`
 and `play_id`. Check join uniqueness and player coverage before modeling. Data
-starts in 2016, so 2015 needs an explicit missing-participation policy or exclusion
-from the player experiment. Publication timing and the latest supported season
-are handled by nflreadpy. Post-snap fields such as `time_to_throw` are not inputs
+covers the project seasons; audit missing or ambiguous lineups before modeling.
+Publication timing and the latest supported season are handled by nflreadpy. Post-snap fields such as `time_to_throw` are not inputs
 for predicting the same play. ID encoding, lineup pooling, and embedding layers
 are separate modeling steps; loading participation does not add them automatically.
 `process_4th_down_data(raw, participation=participation, players=players)` optionally
@@ -154,8 +158,9 @@ metadata is a fallback and may reflect a different point in a player's career.
 
 ## Splitting and preprocessing
 
-Use `split_development_test` to reserve 20% of games for final testing,
-stratified by season with seed 42. Play counts will be approximately 80/20.
+Use `split_development_test` with `project_test_game_ids()` to reserve the
+project's final test games. The assignment contains approximately 20% of games,
+stratified by season. Play counts will be approximately 80/20.
 There is **no separate validation set**. `make_cv_folds` returns five shuffled,
 game-grouped folds on development data, approximately balancing conversion
 outcomes. Every development play is held out once; games stay intact in every
@@ -169,9 +174,9 @@ so it is fitted separately on each CV training fold.
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_validate
 from sklearn.pipeline import Pipeline
-from nfl_project.data import make_preprocessor, split_development_test, make_cv_folds
+from nfl_project.data import make_preprocessor, split_development_test, make_cv_folds, project_test_game_ids
 
-development, test = split_development_test(attempts)
+development, test = split_development_test(attempts, test_game_ids=project_test_game_ids())
 folds = make_cv_folds(development)
 model = Pipeline([
     ("preprocess", make_preprocessor()),
@@ -187,15 +192,23 @@ print("CV log loss:", -scores["test_score"].mean())
 
 Use `make_preprocessor(scale_numeric=False)` for tree models.
 Fit embedding ID encoders separately inside each CV training fold as well.
-Jordan's EDA uses the first fold's training games only. Earlier-game and season
+Jordan's and Logan's EDA use the full development pool, excluding test games. Earlier-game and season
 features use previously observed plays/games regardless of fold membership,
 representing historical information available at prediction time. This design
 evaluates new games within represented seasons, not forecasting unseen seasons.
 Fold score variation is descriptive, not automatically a confidence interval.
 
-The original `split_data` and `split_data_chronological` remain available for
-compatibility with Emily's and Ariel's unchanged historical notebooks; those
-notebooks and their saved results have not been migrated to the new protocol.
+The original split helpers remain for compatibility with historical notebooks.
+`03_emily_baseline.ipynb` now uses the shared game-grouped CV workflow and loads
+participation for QB features. It retains fixed-setting sklearn logistic
+regression, random forest, and gradient boosting alongside a constant benchmark.
+
+`notebooks/05_emily_final_models.ipynb` contains Emily's final model comparisons. It uses the shared 45-feature pipeline, game-grouped CV, fold-fitted
+preprocessing, TensorFlow LR tuning, random-forest tuning, and a distance-only
+comparison. It uses a fixed epoch budget for TensorFlow fits.
+Run all cells with `EMILY_FAST` unset for full experiments; `EMILY_FAST=1` is only
+an execution check and writes to a temporary directory. Full results export to
+`reports/emily_final/`; final test scoring is excluded.
 
 ### Team-year and QB-year IDs for neural-network embeddings
 
@@ -210,7 +223,6 @@ from nfl_project.data import (
 )
 
 # Prepare identities once before splitting, without learning category mappings.
-# For 2015 examples, the left join leaves QB identity missing.
 participation = load_participation_data(list(range(2016, 2026)))
 players = load_player_data()
 attempts = process_4th_down_data(raw_data, participation=participation, players=players)
@@ -252,9 +264,9 @@ Work in progress.
 
 `notebooks/02_logan_eda.ipynb` is owned by Logan Calder. It reuses the shared data pipeline, audits filtering and training-feature quality, and exports four labeled figures plus summary tables and milestone evidence to `reports/logan_eda/`.
 
-Run all cells in order from the project root or `notebooks/` using the project environment. Cells have explicit numbering beginning at 1. The first run downloads 2015–2025 play-by-play data and caches it under the ignored `data/logan_eda/` folder. The cache metadata records the source download time; remove the cached parquet explicitly if a fresh source snapshot is desired.
+Run all cells in order from the project root or `notebooks/` using the project environment. Cells have explicit numbering beginning at 1. The first run downloads 2016–2025 play-by-play data and caches it under the ignored `data/logan_eda/` folder. The cache metadata records the source download time; remove the cached parquet explicitly if a fresh source snapshot is desired.
 
-The notebook proposes training on 2015–2022, validating on 2023, and testing on 2024–2025, pending team agreement. Feature/target exploration uses only the proposed training partition. The exported `run_metadata.json` records the package versions used for the saved results. No model has been fitted in this notebook.
+The notebook uses all development games for feature/target exploration and excludes reserved test games. Validation uses shared five-fold game-grouped CV. The exported `run_metadata.json` records the package versions used for the saved results. No model has been fitted in this notebook.
 
 ## Logan's current evaluation
 
@@ -266,8 +278,8 @@ metrics; nested calibration fits only within each outer training fold. Subgroup
 diagnostics cover the imported candidates; permutation and recalibration concern
 the core logistic reference only. No final test scores are computed.
 
-The earlier `reports/logan_final/` outputs and `02_logan_eda.ipynb` retain their
-historical chronological populations. They are not current shared-CV results.
+`02_logan_eda.ipynb` describes the full development pool.
+`reports/logan_final/` contains the separate chronological evaluation artifacts.
 See `reports/logan_shared_cv/report_critical_updates.md` for short replacement
 passages for the report. Run all cells using the project environment. The raw
 play-by-play cache is optional; absent it, the notebook downloads full seasons.

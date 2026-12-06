@@ -7,7 +7,7 @@ import nflreadpy as nfl
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from .evaluation import make_cv_folds, split_development_test
+from .evaluation import make_cv_folds, project_test_game_ids, split_development_test
 from .features import (
     FEATURE_COLUMNS, HISTORY_FEATURE_COLUMNS, NUMERIC_COLUMNS,
     SEASON_FEATURE_COLUMNS, TARGET_COLUMN,
@@ -15,6 +15,8 @@ from .features import (
 )
 from .identities import QBIdEncoder, TeamIdEncoder, attach_qb_identity
 from .preprocessing import make_preprocessor
+
+PROJECT_SEASONS = tuple(range(2016, 2026))
 
 # Public API, including compatibility exports used by notebooks and callers.
 __all__ = [
@@ -25,6 +27,7 @@ __all__ = [
     "load_data", "load_participation_data", "load_player_data",
     "process_4th_down_data", "split_data", "split_data_chronological",
     "split_development_test", "make_cv_folds",
+    "PROJECT_SEASONS", "project_test_game_ids",
 ]
 
 
@@ -154,13 +157,13 @@ def split_data_chronological(
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Legacy chronological split retained for the original modeling notebooks.
 
-    Training: 2015–2022
+    Training: 2016–2022
     Validation: 2023
     Test: 2024–2025
 
     Returns (train, test, validation), matching split_data().
     """
-    train = data[data["season"].between(2015, 2022)].copy()
+    train = data[data["season"].between(2016, 2022)].copy()
     validation = data[data["season"] == 2023].copy()
     test = data[data["season"].between(2024, 2025)].copy()
 
