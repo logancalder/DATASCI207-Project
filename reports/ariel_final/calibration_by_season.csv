@@ -1,23 +1,21 @@
 model,season,plays,log_loss,cal_slope,ci_low,ci_high,excludes_1
-Logistic regression | Core,2015,385,0.676,0.631,0.351,0.92,True
-Logistic regression | Core,2016,374,0.643,1.012,0.699,1.35,False
-Logistic regression | Core,2017,387,0.644,0.931,0.63,1.276,False
-Logistic regression | Core,2018,441,0.636,1.081,0.788,1.489,False
-Logistic regression | Core,2019,481,0.666,0.753,0.493,1.071,False
-Logistic regression | Core,2020,539,0.642,0.972,0.644,1.355,False
-Logistic regression | Core,2021,644,0.648,0.907,0.601,1.257,False
-Logistic regression | Core,2022,614,0.646,0.95,0.665,1.268,False
-Logistic regression | Core,2023,669,0.619,1.451,1.153,1.849,True
-Logistic regression | Core,2024,652,0.636,1.096,0.806,1.428,False
-Logistic regression | Core,2025,732,0.646,1.049,0.755,1.38,False
-Logistic regression | Core + season-to-date,2015,385,0.671,0.671,0.399,0.962,True
-Logistic regression | Core + season-to-date,2016,374,0.64,1.037,0.724,1.377,False
-Logistic regression | Core + season-to-date,2017,387,0.641,0.94,0.652,1.275,False
-Logistic regression | Core + season-to-date,2018,441,0.63,1.09,0.815,1.469,False
-Logistic regression | Core + season-to-date,2019,481,0.662,0.781,0.525,1.079,False
-Logistic regression | Core + season-to-date,2020,539,0.643,0.93,0.634,1.321,False
-Logistic regression | Core + season-to-date,2021,644,0.644,0.914,0.634,1.243,False
-Logistic regression | Core + season-to-date,2022,614,0.644,0.931,0.658,1.236,False
-Logistic regression | Core + season-to-date,2023,669,0.618,1.382,1.133,1.752,True
-Logistic regression | Core + season-to-date,2024,652,0.64,0.999,0.732,1.315,False
-Logistic regression | Core + season-to-date,2025,732,0.643,1.04,0.741,1.358,False
+Logistic regression | Core,2016,374,0.645,0.962,0.664,1.297,False
+Logistic regression | Core,2017,387,0.645,0.897,0.614,1.208,False
+Logistic regression | Core,2018,441,0.634,1.069,0.782,1.467,False
+Logistic regression | Core,2019,481,0.667,0.731,0.476,1.035,False
+Logistic regression | Core,2020,539,0.642,0.95,0.64,1.321,False
+Logistic regression | Core,2021,644,0.648,0.881,0.583,1.219,False
+Logistic regression | Core,2022,614,0.647,0.901,0.622,1.217,False
+Logistic regression | Core,2023,669,0.619,1.394,1.11,1.781,True
+Logistic regression | Core,2024,652,0.635,1.063,0.778,1.385,False
+Logistic regression | Core,2025,732,0.646,1.018,0.726,1.341,False
+Logistic regression | Core + season-to-date,2016,374,0.639,1.018,0.711,1.352,False
+Logistic regression | Core + season-to-date,2017,387,0.642,0.909,0.639,1.237,False
+Logistic regression | Core + season-to-date,2018,441,0.629,1.072,0.798,1.465,False
+Logistic regression | Core + season-to-date,2019,481,0.664,0.749,0.485,1.045,False
+Logistic regression | Core + season-to-date,2020,539,0.643,0.92,0.635,1.295,False
+Logistic regression | Core + season-to-date,2021,644,0.646,0.882,0.596,1.204,False
+Logistic regression | Core + season-to-date,2022,614,0.646,0.893,0.618,1.188,False
+Logistic regression | Core + season-to-date,2023,669,0.62,1.321,1.074,1.679,True
+Logistic regression | Core + season-to-date,2024,652,0.638,0.991,0.723,1.303,False
+Logistic regression | Core + season-to-date,2025,732,0.644,1.009,0.718,1.324,False
